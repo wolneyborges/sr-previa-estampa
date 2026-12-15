@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Rapport · prévia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&display=swap">
+<style>
+:root{color-scheme:light;--t:#1c1a19;--c:#746e68;--l:#e6e1db;--o:#9a6b17;--p:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:#dedad5;color:var(--t);font:15px/1.45 Jost,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button:focus-visible,input:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+[hidden]{display:none!important}
+/* faixa do mock */
+.mk{flex:none;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:6px 10px;background:var(--t);color:#fff;font-size:13px}
+.mk div{display:flex;gap:2px;align-items:center}.mk span{margin-right:6px}.mk button{padding:0 12px;min-height:36px;color:#d8d2cb}.mk button.on{background:#fff;color:var(--t)}
+@media(max-width:759px){.mk .so-pc{display:none}.mk{gap:4px;font-size:13px;padding:4px}.mk button{padding:0 7px}}
+.cena{flex:1;min-height:0;display:grid;place-items:center;overflow:auto}
+.palco{container:palco/size;contain:layout;width:100%;height:100%;background:var(--p);position:relative;overflow:hidden}
+.palco.cel{width:390px;height:min(844px,calc(100% - 20px));border-radius:26px;box-shadow:0 18px 50px #0004}
+.tela{position:absolute;inset:0;overflow:hidden auto;display:flex;flex-direction:column}
+.pag{--q:max(300px,min(100cqw - 28px,100cqh - 445px));min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:4px 14px 0}
+.barra{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:44px}
+.barra h1{margin:0;text-align:center;font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.4;fill:none}
+/* divisão entre o título e a foto: fio com um losango, o mesmo da marca d'água */
+.fio{flex:none;display:flex;align-items:center;gap:10px;height:9px;margin:4px 0 10px}.fio::before,.fio::after{content:"";flex:1;height:1px;background:var(--t)}.fio i{width:7px;height:7px;rotate:45deg;background:var(--o)}
+/* foto: quadrada no celular e no computador */
+.foto{width:var(--q);height:var(--q);margin:0 auto;position:relative;overflow:hidden;touch-action:pan-y}
+.img{width:100%;height:100%;background:#fff no-repeat;background-size:100% 1600%;position:relative;user-select:none}
+.vista .img{width:100cqmin;height:100cqmin}
+/* estampa de perto: régua no estilo da ourela (preta, marcas brancas) */
+.img.plana{background:var(--t)}.pl{position:absolute;inset:0 0 34px 34px;background-size:cover}
+.pl::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132'%3E%3Cg fill='none'%3E%3Cpath id='a' d='M0 0L44 44M88 88L132 132M132 0L88 44M44 88L0 132' stroke='black' stroke-opacity='.16' stroke-width='2.4'/%3E%3Cpath d='M0 0L44 44M88 88L132 132M132 0L88 44M44 88L0 132' stroke='white' stroke-opacity='.62'/%3E%3C/g%3E%3Ctext x='66' y='70' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='15' fill='white' fill-opacity='.85' stroke='black' stroke-opacity='.22' stroke-width='1.6' paint-order='stroke'%3EStudio Rapport%3C/text%3E%3C/svg%3E") center}
+.rg{position:absolute;display:block;color:#fff;overflow:visible}.rg text{fill:#fff;font:500 12px Jost,Arial;font-variant-numeric:tabular-nums}.rg path{stroke:#fff;stroke-width:1}.rg .mm{stroke-opacity:.5}
+.canto{position:absolute;left:0;bottom:0;width:34px;height:34px;display:grid;place-items:center;color:#e9c97f;font-size:13px;font-weight:500}
+/* peças: etiquetas de roupa penduradas na arara */
+.arara{flex:none;position:relative}.arara::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--t);border-radius:2px}
+.pecas{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;scrollbar-width:none;position:relative;padding:0 2px 2px;scroll-snap-type:x proximity}
+.pecas button{flex:none;width:70px;padding-top:20px;position:relative;font-size:12px;line-height:1.15;color:var(--c);scroll-snap-align:center;transform-origin:50% 7px;transition:color .2s}
+.pecas button::before{content:"";position:absolute;left:50%;top:3px;width:1px;height:26px;background:var(--t);z-index:1}
+.pecas button::after{content:"";position:absolute;left:50%;top:25px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--t);translate:-50%;z-index:1}
+.pecas i{display:block;--w:58px;--cap:#f1ece6;width:var(--w);height:calc(var(--w) + 18px);margin:0 auto 4px;background:linear-gradient(var(--cap) 0 18px,transparent 18px),var(--im) center 18px/var(--w) var(--w) no-repeat #f1ece6;background-blend-mode:normal,multiply;clip-path:polygon(14px 0,44px 0,100% 13px,100% 100%,0 100%,0 13px)}
+.pecas button.on{color:var(--t);font-weight:500}.pecas button.on i{--cap:var(--t)}.pecas button.on.gira{animation:gira .7s ease-out}
+@keyframes gira{0%{rotate:0deg}25%{rotate:5deg}55%{rotate:-3deg}80%{rotate:1.500deg}100%{rotate:0deg}}
+/* tamanho: fita métrica */
+.zoom{flex:none;margin-top:8px}.zoom header{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--c)}.zoom header strong{font-weight:500;font-size:19px;color:var(--t);font-variant-numeric:tabular-nums}
+.fita{display:grid;grid-template-columns:40px 1fr 40px;align-items:center}.fita>button{height:44px;font-size:24px;font-weight:300;line-height:1}
+.trena{position:relative;height:54px}.trena::before{content:"";position:absolute;left:14px;right:14px;top:24px;height:1px;background:var(--t)}.trena i{position:absolute;top:24px;width:1px;height:7px;background:#8b847c}.trena i.g{height:13px;background:var(--t)}.trena span{position:absolute;top:40px;font-size:13px;line-height:1;translate:-50%;color:var(--c);white-space:nowrap}.trena span:first-of-type{translate:-14px}.trena span:last-of-type{translate:calc(-100% + 14px)}
+.trena input{position:absolute;inset:0;height:44px}
+.trena input[type=range]::-webkit-slider-runnable-track{height:44px;background:none}.trena input[type=range]::-moz-range-track{height:44px;background:none}
+.trena input[type=range]::-webkit-slider-thumb{width:28px;height:44px;margin:0;border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24'%3E%3Cpath d='M5 6h18l-9 16z' fill='%231c1a18'/%3E%3C/svg%3E") no-repeat}
+.trena input[type=range]::-moz-range-thumb{width:28px;height:44px;margin:0;border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24'%3E%3Cpath d='M5 6h18l-9 16z' fill='%231c1a18'/%3E%3C/svg%3E") no-repeat}
+.un{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:44px;font-size:14px;line-height:1.25;color:var(--c)}.un div{display:flex;border:1px solid var(--t)}.un button{min-width:48px;height:38px;padding:0 10px;color:var(--t)}.un button.on{background:var(--t);color:#fff}
+input[type=range]{appearance:none;background:none;width:100%;height:44px;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:#a59e96}input[type=range]::-moz-range-track{height:1px;background:#a59e96}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--t);border:5px solid #fff;box-shadow:0 0 0 1px var(--t);margin-top:-12px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--t);border:5px solid #fff;box-shadow:0 0 0 1px var(--t)}
+.fila{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.fila button{flex:none;width:46px;height:46px;border:1px solid var(--l);background:#fff center/contain no-repeat}.fila button.on{border-color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
+.cores{margin-top:8px;align-items:center}.cores small{display:grid;justify-items:center;line-height:1.1;font-size:13px;color:var(--c);border-right:1px solid var(--l);padding-right:10px;margin-right:4px}.cores small b{font-size:17px;font-weight:500;color:var(--t)}.cores button{width:38px;height:38px}.cores button.on{box-shadow:inset 0 0 0 2px #fff}
+.acoes{flex:none;display:grid;grid-template-columns:1fr 48px 48px;gap:6px;margin-top:8px}
+.cta{background:var(--t);color:#fff;min-height:48px;font-size:14px;letter-spacing:.06em;padding:0 10px}.acoes .ic{border:1px solid var(--l);width:48px;height:48px}.acoes .ic.on svg{fill:currentColor}
+.desc-bt{flex:none;height:48px;border-top:1px solid var(--l);margin-top:8px;font-size:14px}
+.ficha{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -14px 30px #0002;padding:4px 18px 24px;max-height:75%;overflow:auto;z-index:8;translate:0 105%;visibility:hidden;transition:translate .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}.ficha.on{translate:0 0;visibility:visible;transition:translate .4s cubic-bezier(.22,1,.36,1)}
+.ficha header{display:flex;justify-content:space-between;align-items:center}.ficha h2{font-weight:400;font-size:17px;margin:0}
+dl{margin:0;display:grid;grid-template-columns:112px 1fr;gap:10px 12px;font-size:15px}dt{color:var(--c)}dd{margin:0}
+.lado-topo{display:none}
+.aviso{position:absolute;left:50%;bottom:120px;translate:-50% 0;background:var(--t);color:#fff;padding:11px 18px;font-size:14px;z-index:20;width:max-content;max-width:88%;text-align:center}
+/* estampa — computador */
+@container palco (min-width:760px){
+ .pag{--q:max(300px,min(100cqw - 400px,100cqh - 196px));flex-direction:row;justify-content:center;gap:34px;padding:26px 26px 0}
+ .barra,.fio,.desc-bt{display:none}.foto{outline:1px solid var(--l)}
+ .esq{flex:none} .arara{margin-top:16px;width:var(--q)}.zoom{margin-top:0}.pecas{gap:4px}.pecas button{width:max(62px,calc((var(--q) - 32px)/8))}
+ .lado{flex:0 1 390px;min-width:0;overflow:auto;max-height:calc(100cqh - 40px);padding:0 4px 20px}
+ .lado-topo{display:block}.lado-topo h1{font-weight:400;font-size:30px;line-height:1.12;margin:0 0 6px}.lado-topo p{margin:0 0 20px;font-size:24px}
+ .cores{margin:20px 0 18px}.cores button{width:40px;height:40px}
+ .ficha{position:static;translate:none;visibility:visible;box-shadow:none;padding:22px 0 0;max-height:none;transition:none}.ficha header{display:none}
+}
+/* depois da compra */
+.dl{padding:12px 14px 34px;max-width:1120px;width:100%;margin:0 auto}
+.dl>header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px}.dl>header h1{font-size:19px;font-weight:400;margin:0}.dl>header span{font-size:13px;color:var(--c);white-space:nowrap}
+.grade{display:grid;gap:18px}
+.ver{position:sticky;top:0;background:#fff;z-index:5;padding-bottom:8px;box-shadow:0 12px 14px -14px #0005}
+.abas{display:flex;border-bottom:1px solid var(--l);margin-bottom:8px}.abas button{flex:1;min-height:44px;color:var(--c);border-bottom:2px solid transparent;margin-bottom:-1px}.abas button.on{color:var(--t);border-color:var(--t)}
+.vista{container-type:size;display:grid;place-items:center}
+.pano{display:grid;grid-template-columns:12px 1fr 12px;box-shadow:0 6px 16px #0003;margin-top:24px;position:relative}
+.pano i{background:var(--t);display:grid;place-items:center;overflow:hidden}.pano em{writing-mode:vertical-rl;font:500 8px Jost,Arial;letter-spacing:.45em;color:#fff}.pano i:first-of-type em{rotate:180deg}.pano s{position:relative;overflow:hidden;cursor:crosshair;touch-action:pan-y}
+.pano u{position:absolute;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--t);pointer-events:none}
+.conv{display:block;width:100%;min-height:44px;text-align:center;font-size:14px;line-height:1.3;color:var(--c)}.conv b{color:var(--t);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.lupa{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;align-items:center;margin-top:10px}.lupa b{display:block;font-weight:500;font-size:14px;line-height:1.25}.lupa-txt span{font-size:13px;line-height:1.3;color:var(--c);display:block;margin-top:2px}
+.lupa .un{display:block;min-height:0;margin-top:8px}.lupa .un div{width:max-content}
+.vidro{aspect-ratio:1;background:var(--t);position:relative;overflow:hidden}.lente{position:absolute;inset:0 0 34px 34px;cursor:grab;touch-action:none}.lente:active{cursor:grabbing}.lente:focus-visible{outline:2px solid var(--o);outline-offset:-2px}
+.pano b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:500;font-size:14px;color:var(--o);border-bottom:0}
+.ver p{margin:6px 0 0;font-size:14px;text-align:center;color:var(--c)}
+.dl .pecas button{width:70px}.dl .pecas{gap:4px}.dl .pecas button:first-child{margin-left:auto}.dl .pecas button:last-child{margin-right:auto}.dl .arara{margin-top:10px}
+.op{display:grid;gap:22px;align-content:start}.op section>h2{font-size:17px;font-weight:500;margin:0 0 8px}
+.dois{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--l)}.dois button{min-height:58px;line-height:1.25}.dois small{display:block;font-size:13px;color:var(--c)}
+.dois button.on,.fmt button.on{background:var(--t);color:#fff}.dois .on small{color:#e9c97f}
+.reg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}.reg h2{font-size:17px;font-weight:500;margin:0}.reg label{display:flex;gap:6px;align-items:center}.reg input{width:72px;height:44px;border:1px solid var(--t);border-radius:0;text-align:center;font-size:17px;font-weight:500}
+.nota{font-size:14px;color:var(--c);margin:6px 0 0}
+.fmt{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--l)}.fmt button{box-shadow:0 0 0 .5px var(--l);min-height:46px}
+.dl .cta{width:100%}.pronto{border:1px solid #1f8a4c66;background:#f4faf6;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}.pronto b{color:#176b3a;font-weight:500}
+@container palco (min-width:760px){
+ .dl{padding:26px 26px 40px}.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}.op{position:sticky;top:26px;align-self:start}.ver{box-shadow:none;align-self:start}.lupa{grid-template-columns:1fr var(--min) 1fr}.vidro{grid-column:2}.lupa b{font-size:16px}.lupa-txt span{font-size:14px}.pano em{font-size:9px}.dl>header h1{font-size:26px}
+}
+/* janela estreita: os botões vão para baixo do quadrado */
+@container palco (min-width:760px) and (max-width:1000px){.lupa-txt{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:10px}.lupa-txt .un{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<nav class="mk" aria-label="Controles do mock">
+ <div><button data-t="pag" class="on">Página da estampa</button><button data-t="dl">Depois da compra</button></div>
+</nav>
+<div class="cena"><div class="palco" id="palco">
+ <div class="tela" id="pag"><div class="pag">
+  <div class="barra"><span></span><h1>Sinfonia de Folhas ao Poente</h1><button class="ic" data-nada aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="fio" aria-hidden="true"><i></i></div>
+  <div class="esq"><div class="foto" id="foto" tabindex="0"><div class="img" id="img" role="img"></div></div>
+   <div class="arara"><div class="pecas" id="pecas" role="group" aria-label="Peças"></div></div></div>
+  <div class="lado"><div class="lado-topo"><h1>Sinfonia de Folhas ao Poente</h1><p>R$ 60,00</p></div>
+   <div class="zoom" id="zoom"><header><span></span></header>
+    <div class="fita" id="fita"><button class="menos" aria-label="Diminuir o desenho">−</button><div class="trena" id="trena"><input id="z" type="range" min="0" max="15" step="1" value="4" aria-label="Escala da estampa na roupa"></div><button class="mais" aria-label="Aumentar o desenho">+</button></div>
+    <div class="un" id="un" hidden><span>A régua mostra o tamanho real do desenho original.</span><div role="group" aria-label="Unidade da régua"><button data-u="cm" class="on">cm</button><button data-u="pol">pol</button></div></div></div>
+   <div class="fila cores" id="cores" role="group" aria-label="Cores"><small><b>3</b>cores</small></div>
+   <div class="acoes"><button class="cta" id="add">Adicionar ao carrinho</button><button class="ic" id="fav" aria-label="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.200 4.200 0 0 1 8-1.800A4.200 4.200 0 0 1 20 9c0 6-8 11-8 11Z"/></svg></button><button class="ic" data-nada aria-label="Compartilhar"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg></button></div>
+   <section class="ficha" id="ficha"><header><h2>Descrição</h2><button class="ic" id="fecha" aria-label="Fechar descrição"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <dl><dt>Valor</dt><dd>R$ 60,00</dd><dt>Tipo</dt><dd>Corrida, repete sem emenda</dd><dt>Tamanho</dt><dd>Você define depois da compra, na medida que a sua produção precisa.</dd><dt>Tecido</dt><dd>Largura de 1,10 a 1,80 m</dd><dt>Arquivo</dt><dd>PNG, JPEG, TIFF ou PDF em 300 dpi, RGB ou CMYK</dd><dt>Exclusividade</dt><dd>Vendida uma única vez. Depois da compra ela sai do site e é só sua.</dd><dt>Referência</dt><dd>SR-C8998</dd></dl></section>
+  </div>
+  <button class="desc-bt" id="abre">Descrição ↓</button>
+ </div></div>
+ <div class="tela" id="dl" hidden><div class="dl"><header><h1>Configurar e baixar</h1><span>REF SR-C8998</span></header><div class="grade">
+  <div class="ver"><div class="abas"><button data-v="pano" class="on">No tecido</button><button data-v="peca">Na peça</button></div>
+   <button class="conv" id="conv"></button>
+   <div class="vista" id="vista"><div class="pano" id="pano"><b id="lg"></b><i><em>OURELA</em></i><s id="est"><u id="mira"></u></s><i><em>OURELA</em></i></div><div class="img" id="img2" role="img" hidden></div></div>
+   <p id="leg"></p><div class="lupa" id="lupa"><div class="vidro" id="vidro"><div class="lente" id="lente" role="img" tabindex="0"></div><div id="reguas"></div></div><div class="lupa-txt"><div><b>De perto, com régua</b><span>Arraste para navegar.</span></div><div class="un"><div role="group" aria-label="Distância"><button data-longe="1" aria-label="Afastar">−</button><button data-longe="-1" aria-label="Aproximar">+</button></div></div><div class="un"><div role="group" aria-label="Unidade da régua"><button data-u="cm" class="on">cm</button><button data-u="pol">pol</button></div></div></div></div><div class="arara" id="arara2" hidden><div class="pecas" id="mini" role="group" aria-label="Peças"></div></div></div>
+  <div class="op"><section><h2>Como você quer o arquivo</h2><div class="dois" id="modo"><button class="on" data-m="1">Arquivo pronto<small>para a sua impressão</small></button><button data-m="">Arquivo original<small>8268 × 8268 px</small></button></div></section>
+   <section class="so-pronto"><div class="reg"><h2>Tamanho do desenho</h2><label><input type="number" id="tn" min="20" max="140" aria-label="Tamanho do desenho em cm">cm</label></div><div class="fita"><button data-passo="tn" data-mais="-1" aria-label="Diminuir: tamanho do desenho">−</button><div class="trena"><input type="range" id="tr" min="20" max="140" aria-label="Tamanho do desenho em cm"></div><button data-passo="tn" data-mais="1" aria-label="Aumentar: tamanho do desenho">+</button></div><p class="nota" id="nota"></p></section>
+   <section class="so-pronto"><div class="reg"><h2>Largura do tecido</h2><label><input type="number" id="ln" min="110" max="180" aria-label="Largura do tecido em cm">cm</label></div><div class="fita"><button data-passo="ln" data-mais="-1" aria-label="Diminuir: largura do tecido">−</button><div class="trena"><input type="range" id="lr" min="110" max="180" aria-label="Largura do tecido em cm"></div><button data-passo="ln" data-mais="1" aria-label="Aumentar: largura do tecido">+</button></div></section>
+   <section><h2>Formato</h2><div class="fmt" id="fmt"></div></section>
+   <section><button class="cta" id="gerar"></button><div id="arq" role="status"></div></section></div>
+ </div></div></div>
+ <div class="aviso" id="aviso" role="status" hidden></div>
+</div></div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CM=[20,25,30,35,40,45,50,55,60,70,80,90,100,110,120,140];
+const P=[['vlongo-04','Vestido longo'],['pantalona','Pantalona'],['cropped','Cropped'],['tshirt','T-shirt'],['vcurto','Vestido curto'],['body','Body'],['biquini','Biquíni'],['feed','Estampa']];
+const CORES=[["#462314", "#ac744a"], ["#f2f1ee", "#13347c"], ["#f7e6de", "#762636"]];
+let un='cm',p=0,v=1,i=4,tam=40,larg=160,mx=60,my=40,cmL=12,fmt='PNG RGB',pronto=true,timer;
+const u=(a,b='')=>`url(f/v${v}-${P[a][0]}${b}.webp)`,m=x=>(x/100).toFixed(2).replace('.',',')+' m';
+const marcar=(l,x)=>l.forEach(b=>{b.classList.toggle('on',b===x);b.setAttribute('aria-pressed',b===x)});
+const botoes=(alvo,qt)=>{alvo.innerHTML=P.slice(0,qt).map((x,k)=>`<button data-p="${k}" aria-label="${x[1]}" title="${x[1]}"><i></i>${x[1]}</button>`).join('')};
+botoes($('#pecas'),8);
+// fita métrica: n marcas; r = {número da marca: texto}
+const fita=(el,n,r)=>el.parentNode.insertAdjacentHTML('afterbegin',Array.from({length:n},(_,k)=>{const x=`left:calc(14px + (100% - 28px)*${k/(n-1)})`;return `<i class="${r[k]?'g':''}" style="${x}"></i>${r[k]?`<span style="${x}">${r[k]}</span>`:''}`}).join(''));
+fita($('#z'),16,{0:'Menor',9:'Original',15:'Maior'});fita($('#tr'),13,{0:'20 cm',5:'70 cm, original',12:'140 cm'});fita($('#lr'),15,{0:'1,10 m',6:'1,40 m',10:'1,60 m',14:'1,80 m'});
+botoes($('#mini'),7);
+$('#cores').insertAdjacentHTML('beforeend',[1,2,3].map(k=>`<button data-c="${k}" aria-label="${k===1?'Original':'Variante '+k}" style="background:linear-gradient(135deg,${CORES[k-1][0]} 0 50%,${CORES[k-1][1]} 50%)"></button>`).join(''));
+$('#fmt').innerHTML=['PNG RGB','JPEG RGB','TIFF RGB','PDF RGB','JPEG CMYK','TIFF CMYK','PDF CMYK'].map(x=>`<button>${x}</button>`).join('');
+const perto=x=>CM.reduce((a,c,k)=>Math.abs(Math.log(c/x))<Math.abs(Math.log(CM[a]/x))?k:a,0);
+const quadro=(el,a,k)=>{const plana=a===7;el.classList.toggle('plana',plana);el.style.backgroundImage=plana?'none':u(a);el.style.backgroundPosition=plana?'center':`0 ${k/15*100}%`;el.setAttribute('aria-label',P[a][1]+(plana?'':`, desenho de ${CM[k]} cm`))};
+// régua à esquerda e embaixo (34 px), igual na estampa de perto e na tela depois da compra; w = lado da imagem em px, cm = quantos cm cabem nele
+function reguas(w,cm){const pol=un==='pol',tot=pol?cm/2.54:cm,z=w/tot,sub=pol?(z>=40?8:z>=20?4:2):z>26?10:z>=10?2:1,passo=[1,2,5,10].find(k=>k*z>=22),n=Math.floor(tot*sub+.001);
+ let f='',g='',tx='',ty='';for(let k=1;k<=n;k++){const x=(k/sub*z).toFixed(1),y=(w-k/sub*z).toFixed(1),int=k%sub===0,meio=k%(sub/2)===0,c=int?13:meio?9:5;
+  if(int){f+=`M${x} 0v${c}`;g+=`M34 ${y}h-${c}`;const q=k/sub;if(q%passo===0&&q*z<w-9){tx+=`<text x="${x}" y="27" text-anchor="middle">${q}</text>`;ty+=`<text x="12" y="${+y+4}" text-anchor="middle">${q}</text>`}}
+  else{tx+=`<path class="mm" d="M${x} 0v${c}"/>`;ty+=`<path class="mm" d="M34 ${y}h-${c}"/>`}}
+ return `<svg class="rg" style="left:0;top:0" width="34" height="${w}"><path d="${g}"/>${ty}</svg><svg class="rg" style="left:34px;bottom:0" width="${w}" height="34"><path d="${f}"/>${tx}</svg><span class="canto">${un}</span>`}
+// estampa de perto: recorte FIXO de 18 cm do original (o resto da estampa não vai para a tela); a régua não muda com a barra
+function estampa(){const el=$('#img');if(p!==7){el.innerHTML='';return}
+ const w=el.clientWidth-34;if(w<=0)return;el.innerHTML=`<div class="pl" style="background-image:url(f/v${v}-zoom.webp)"></div>`+reguas(w,18);
+ el.setAttribute('aria-label',`Estampa de perto, no tamanho original, com régua em ${un==='pol'?'polegadas':'centímetros'}`)}
+function pagina(){quadro($('#img'),p,i);estampa();$('#z').value=i;$('#z').setAttribute('aria-valuetext',i===9?'tamanho original':i<9?'menor que o original':'maior que o original');$('#zoom header span').textContent=p===7?'Estampa de perto':'Veja em outra escala';$('#fita').hidden=p===7;$('#un').hidden=p!==7;
+ for(const b of $$('[data-p]')){const im=+b.dataset.p===7?`url(f/v${v}-zoom-mini.webp)`:u(+b.dataset.p,'-mini');b.firstElementChild.style.setProperty('--im',im)}
+ marcar($$('#pecas button'),$(`#pecas [data-p="${p}"]`));marcar($$('#cores button'),$(`[data-c="${v}"]`))}
+function compra(){const pcG=$('#palco').clientWidth>=760,pecaOn=$('[data-v=peca]').classList.contains('on'),vi=$('#vista');
+ const esc=Math.min(vi.clientWidth/182,(pcG?Math.max(240,$('#palco').clientHeight-470):230)/110);
+ vi.style.height=(pecaOn?(pcG?Math.max(320,$('#palco').clientHeight-360):Math.max(190,Math.min(300,$('#palco').clientHeight-490))):110*esc+24)+'px';
+ const pn=$('#pano'),lw=pronto?larg:110;pn.style.width=lw*esc+'px';pn.style.height=110*esc+'px';const tc=pronto?tam:110;$('#est').style.cssText=`background-image:url(f/v${v}-grande.webp);background-size:${tc*esc}px auto;background-position:50% 0`;$('.ver').style.setProperty('--min',110*esc+'px');$$('#pano i').forEach(x=>x.hidden=!pronto);pn.style.gridTemplateColumns=pronto?'':'1fr';
+ $('#conv').innerHTML=pecaOn?'Mude o tamanho e veja a proporção na roupa. <b>Voltar ao tecido</b>':'Como fica vestida? <b>Veja na peça</b> a proporção do desenho na sua roupa.';
+ // quadrado de perto: mostra cmL × cmL do tecido
+ const w=$('#lente').clientWidth,z=w/cmL||1,util=lw-24/esc;
+ if(w&&pronto){mx=Math.max(0,Math.min(util-cmL,mx));my=Math.max(0,Math.min(110-cmL,my));$('#reguas').innerHTML=reguas(w,cmL)}
+ $('#lente').style.background=`url(f/v${v}-grande.webp) ${((util-tc)/2-mx)*z}px ${-my*z}px/${tc*z}px auto`;$('#lente').setAttribute('aria-label',`Tecido de perto, ${cmL} por ${cmL} cm, com régua. Desenho de ${tc} cm. Use as setas para navegar`);
+ Object.assign($('#mira').style,{left:mx*esc+'px',top:my*esc+'px',width:cmL*esc+'px',height:cmL*esc+'px'});
+ $('#lupa').hidden=pecaOn||!pronto;$('#mira').hidden=!pronto;
+ $('#lg').textContent=pronto?m(larg):'8268 px';const q=Math.min(p,6);quadro($('#img2'),q,perto(tam));marcar($$('#mini button'),$(`#mini [data-p="${q}"]`));
+ const peca=pecaOn;pn.hidden=peca;$('#img2').hidden=!peca;$('#arara2').hidden=!peca;
+ // celular: ao rolar, fica presa no topo só a vista de perto
+ $('.ver').style.top=!pcG&&!peca&&pronto?8-$('#lupa').offsetTop+'px':'';$('#leg').hidden=peca;
+ $('#leg').textContent=!pronto?'O desenho inteiro, uma vez':`1,10 m de altura · desenho de ${tam} cm`;
+ $('#tr').value=tam;$('#tn').value=tam;$('#lr').value=larg;$('#ln').value=larg;$$('.so-pronto').forEach(x=>x.hidden=!pronto);
+ $('#nota').textContent=tam>70?`O original tem 70 cm. Em ${tam} cm o desenho é ampliado e perde um pouco de definição.`:'Começa no tamanho que você viu na página da estampa.';
+ marcar($$('#fmt button'),$$('#fmt button').find(b=>b.textContent===fmt));$('#gerar').textContent='Gerar arquivo: '+(pronto?`${tam} cm, tecido de ${m(larg)}, `:'original, ')+fmt}
+const tudo=()=>{pagina();compra()};
+const aviso=t=>{const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(timer);timer=setTimeout(()=>a.hidden=true,2600)};
+const zoom=k=>{i=Math.max(0,Math.min(15,k));tam=CM[i];tudo()};
+const peca=k=>{const antes=p,f=$('#pag').hidden?$('#mini'):$('#pecas'),foto=$('#pag').hidden?$('#img2'):$('#img');p=(k+8)%8;tudo();const b=f.querySelector(`[data-p="${p}"]`);f.scrollTo({left:b.offsetLeft-f.clientWidth/2+35,behavior:'smooth'});
+ $$('.gira').forEach(x=>x.classList.remove('gira'));if(antes!==p){b.classList.add('gira');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)foto.animate([{opacity:0,translate:(k>antes?24:-24)+'px 0'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'})}};
+$('#z').oninput=e=>zoom(+e.target.value);$('.mais').onclick=()=>zoom(i+1);$('.menos').onclick=()=>zoom(i-1);
+$('#foto').onkeydown=e=>{if(e.key==='ArrowRight')peca(p+1);if(e.key==='ArrowLeft')peca(p-1)};
+$('#pecas').onclick=$('#mini').onclick=e=>{const b=e.target.closest('[data-p]');if(b)peca(+b.dataset.p)};
+$$('[data-u]').forEach(b=>b.onclick=()=>{un=b.dataset.u;$$('[data-u]').forEach(x=>{x.classList.toggle('on',x.dataset.u===un);x.setAttribute('aria-pressed',x.dataset.u===un)});estampa();compra()});
+$$('[data-passo]').forEach(b=>b.onclick=()=>b.dataset.passo==='tn'?mudaTam(tam+ +b.dataset.mais):mudaLarg(larg+ +b.dataset.mais));
+$('#cores').onclick=e=>{if(e.target.dataset.c){v=+e.target.dataset.c;tudo()}};
+let x0=null;$('#foto').ontouchstart=e=>x0=e.touches[0].clientX;$('#foto').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)peca(p+(d<0?1:-1))};$('#foto').oncontextmenu=e=>e.preventDefault();
+$('#add').onclick=()=>aviso('Adicionada ao carrinho');$('#fav').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.classList.toggle('on'))};
+$$('[data-nada]').forEach(b=>b.onclick=()=>aviso('Igual ao site de hoje'));
+$('#abre').onclick=()=>$('#ficha').classList.add('on');$('#fecha').onclick=()=>$('#ficha').classList.remove('on');
+const mudaTam=x=>{tam=Math.max(20,Math.min(140,Math.round(+x)||tam));i=perto(tam);tudo()},mudaLarg=x=>{const a=larg;larg=Math.max(110,Math.min(180,Math.round(+x)||larg));mx+=(larg-a)/2;compra()};
+$('#tr').oninput=e=>mudaTam(e.target.value);$('#tn').onchange=e=>mudaTam(e.target.value);$('#lr').oninput=e=>mudaLarg(e.target.value);$('#ln').onchange=e=>mudaLarg(e.target.value);
+$('#conv').onclick=()=>$(`[data-v=${$('[data-v=peca]').classList.contains('on')?'pano':'peca'}]`).click();
+const mirar=e=>{const r=$('#est').getBoundingClientRect(),k=r.height/110;mx=(e.clientX-r.left)/k-cmL/2;my=(e.clientY-r.top)/k-cmL/2;compra()};
+$('#est').onpointerdown=e=>{if(pronto){$('#est').setPointerCapture(e.pointerId);mirar(e)}};$('#est').onpointermove=e=>{if(pronto&&e.buttons)mirar(e)};
+// mãozinha: 1 dedo arrasta, 2 dedos afastam ou aproximam
+const longe=c=>{const a=cmL;cmL=Math.max(8,Math.min(30,Math.round(c)));mx+=(a-cmL)/2;my+=(a-cmL)/2;compra()},dedos=new Map(),vao=()=>{const[a,b]=[...dedos.values()];return Math.hypot(a.x-b.x,a.y-b.y)};let pinca;
+$('#lente').onpointerdown=e=>{$('#lente').setPointerCapture(e.pointerId);dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});if(dedos.size===2)pinca=[vao(),cmL]};
+$('#lente').onpointermove=e=>{const d=dedos.get(e.pointerId);if(!d)return;const z=$('#lente').getBoundingClientRect().width/cmL;if(dedos.size===1){mx-=(e.clientX-d.x)/z;my-=(e.clientY-d.y)/z}dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});if(dedos.size===2)longe(pinca[1]*pinca[0]/vao());else compra()};
+$('#lente').onpointerup=$('#lente').onpointercancel=e=>dedos.delete(e.pointerId);
+$('#lente').onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();mx+=d[0];my+=d[1];compra()}};
+$$('[data-longe]').forEach(b=>b.onclick=()=>longe(cmL+ +b.dataset.longe*4));
+$('#modo').onclick=e=>{const b=e.target.closest('button');if(b){pronto=!!b.dataset.m;marcar($$('#modo button'),b);compra()}};
+$('#fmt').onclick=e=>{if(e.target.tagName==='BUTTON'){fmt=e.target.textContent;compra()}};
+$$('[data-v]').forEach(b=>b.onclick=()=>{marcar($$('[data-v]'),b);compra()});
+$('#gerar').onclick=()=>{const t=$('#gerar').textContent.replace('Gerar arquivo: ','');$('#arq').innerHTML=`<div class="pronto"><span><b>Pronto para baixar</b><br>${t}</span></div>`};
+$$('[data-t]').forEach(b=>b.onclick=()=>{marcar($$('[data-t]'),b);$('#pag').hidden=b.dataset.t!=='pag';$('#dl').hidden=b.dataset.t!=='dl';tudo()});
+const ro=new ResizeObserver(()=>{compra();estampa()});ro.observe($('#palco'));tudo();
+}</script></body></html>
