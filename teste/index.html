@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Rapport · teste de arrastar a estampa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&display=swap">
+<style>
+:root{--t:#1c1a19;--c:#746e68;--l:#e6e1db;--o:#9a6b17}
+*{box-sizing:border-box}body{margin:0;color:var(--t);font:15px/1.45 Jost,Arial,sans-serif;background:#fff}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button:focus-visible,input:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 30px;display:grid;gap:16px}
+h1{font-size:19px;font-weight:400;margin:0}
+.quadro{position:relative}canvas{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:grab;user-select:none}canvas:active{cursor:grabbing}
+.dica{position:absolute;left:50%;bottom:12px;translate:-50% 0;background:#1c1a19d9;color:#fff;padding:7px 14px;font-size:13px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.op{display:grid;gap:18px;align-content:start}
+.reg{display:flex;justify-content:space-between;align-items:baseline}.reg h2{font-size:16px;font-weight:500;margin:0}.reg strong{font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--t)}
+.cores{display:flex;gap:8px}.cores button{width:44px;height:44px;border:1px solid var(--l)}.cores button.on{box-shadow:0 0 0 2px #fff inset,0 0 0 1px var(--t)}
+.cta{border:1px solid var(--t);min-height:46px;padding:0 16px;width:100%}
+p{margin:0;color:var(--c);font-size:14px}
+@media(min-width:760px){main{grid-template-columns:minmax(0,560px) minmax(0,360px);justify-content:center;gap:40px;padding-top:28px}h1{grid-column:1/-1;font-size:26px}}
+</style></head><body>
+<main>
+<h1>Teste: arraste a estampa dentro da roupa</h1>
+<div class="quadro"><canvas id="cv" width="720" height="720" tabindex="0" role="img" aria-label="Vestido longo com a estampa. Arraste para mover a estampa; setas do teclado também movem."></canvas><div class="dica" id="dica">Arraste para mover a estampa</div></div>
+<div class="op">
+ <section><div class="reg"><h2>Tamanho do desenho</h2><strong id="tv"></strong></div><input type="range" id="tam" min="20" max="140" value="40" aria-label="Tamanho do desenho em cm"></section>
+ <section><div class="reg"><h2>Cores</h2></div><div class="cores" id="cores"></div></section>
+ <button class="cta" id="centro">Voltar ao centro</button>
+ <p>Teste feito com um mockup antigo. As camadas (área da roupa e sombras) foram tiradas das fotos prontas, por isso as dobras ainda não deformam a estampa.</p>
+</div>
+</main>
+<script>{
+const PX_CM=81/20;           // no mockup de 720 px, 20 cm de estampa ocupam 81 px (medido)
+const CORES=[["#462314","#ac744a"],["#f2f1ee","#13347c"],["#f7e6de","#762636"]];
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),of=document.createElement('canvas');of.width=of.height=720;const o=of.getContext('2d');
+const carregar=s=>new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=erro;i.src=s});
+let tam=40,v=1,ox=0,oy=0,img={},tiles={};
+function desenha(){if(!img.base||!tiles[v])return;
+ o.globalCompositeOperation='source-over';o.clearRect(0,0,720,720);
+ const t=tiles[v],k=tam*PX_CM/t.width,pat=o.createPattern(t,'repeat');pat.setTransform(new DOMMatrix([k,0,0,k,360+ox,360+oy]));o.fillStyle=pat;o.fillRect(0,0,720,720);
+ o.globalCompositeOperation='multiply';o.drawImage(img.sombra,0,0);
+ o.globalCompositeOperation='screen';o.globalAlpha=.6;o.drawImage(img.brilho,0,0);o.globalAlpha=1;
+ o.globalCompositeOperation='destination-in';o.drawImage(img.mascara,0,0);
+ g.drawImage(img.base,0,0);g.drawImage(of,0,0);
+ document.getElementById('tv').textContent=tam+' cm'}
+document.getElementById('cores').innerHTML=CORES.map((c,k)=>`<button data-c="${k+1}" aria-label="${k?'Variante '+(k+1):'Original'}" style="background:linear-gradient(135deg,${c[0]} 0 50%,${c[1]} 50%)"></button>`).join('');
+const marcar=()=>document.querySelectorAll('[data-c]').forEach(b=>{b.classList.toggle('on',+b.dataset.c===v);b.setAttribute('aria-pressed',+b.dataset.c===v)});
+document.getElementById('cores').onclick=async e=>{const c=+e.target.dataset.c;if(!c)return;v=c;marcar();if(!tiles[v])tiles[v]=await carregar(`../f/v${v}-grande.webp`);desenha()};
+document.getElementById('tam').oninput=e=>{tam=+e.target.value;desenha()};
+document.getElementById('centro').onclick=()=>{ox=oy=0;desenha()};
+let ant=null;const esc=()=>720/cv.getBoundingClientRect().width,some=()=>document.getElementById('dica').style.opacity=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ant=[e.clientX,e.clientY];some()};
+cv.onpointermove=e=>{if(!ant)return;ox+=(e.clientX-ant[0])*esc();oy+=(e.clientY-ant[1])*esc();ant=[e.clientX,e.clientY];desenha()};
+cv.onpointerup=cv.onpointercancel=()=>ant=null;
+cv.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();ox+=d[0];oy+=d[1];some();desenha()}};
+marcar();
+Promise.all(['base.webp','sombra.webp','brilho.webp','mascara.png'].map(carregar).concat(carregar('../f/v1-grande.webp'))).then(([b,s,br,m,t])=>{img={base:b,sombra:s,brilho:br,mascara:m};tiles[1]=t;desenha()});
+}</script></body></html>
