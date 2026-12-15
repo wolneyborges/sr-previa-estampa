@@ -24,7 +24,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 /* foto: quadrada no celular e no computador */
 .foto{width:var(--q);height:var(--q);margin:0 auto;position:relative;overflow:hidden;touch-action:pan-y}
 .img{width:100%;height:100%;background:#fff no-repeat;background-size:100% 1600%;position:relative;user-select:none}
-.vista .img{width:100cqmin;height:100cqmin}
+.vista .img,#cv2{width:100cqmin;height:100cqmin}#cv2{display:block;touch-action:none;cursor:grab}#cv2:active{cursor:grabbing}
 /* estampa de perto: régua no estilo da ourela (preta, marcas brancas) */
 .img.plana{background:var(--t)}.pl{position:absolute;inset:0 0 34px 34px;background-size:cover}
 .pl::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132'%3E%3Cg fill='none'%3E%3Cpath id='a' d='M0 0L44 44M88 88L132 132M132 0L88 44M44 88L0 132' stroke='black' stroke-opacity='.16' stroke-width='2.4'/%3E%3Cpath d='M0 0L44 44M88 88L132 132M132 0L88 44M44 88L0 132' stroke='white' stroke-opacity='.62'/%3E%3C/g%3E%3Ctext x='66' y='70' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='15' fill='white' fill-opacity='.85' stroke='black' stroke-opacity='.22' stroke-width='1.6' paint-order='stroke'%3EStudio Rapport%3C/text%3E%3C/svg%3E") center}
@@ -127,7 +127,7 @@ dl{margin:0;display:grid;grid-template-columns:112px 1fr;gap:10px 12px;font-size
  <div class="tela" id="dl" hidden><div class="dl"><header><h1>Configurar e baixar</h1><span>REF SR-C8998</span></header><div class="grade">
   <div class="ver"><div class="abas"><button data-v="pano" class="on">No tecido</button><button data-v="peca">Na peça</button></div>
    <button class="conv" id="conv"></button>
-   <div class="vista" id="vista"><div class="pano" id="pano"><b id="lg"></b><i><em>OURELA</em></i><s id="est"><u id="mira"></u></s><i><em>OURELA</em></i></div><div class="img" id="img2" role="img" hidden></div></div>
+   <div class="vista" id="vista"><div class="pano" id="pano"><b id="lg"></b><i><em>OURELA</em></i><s id="est"><u id="mira"></u></s><i><em>OURELA</em></i></div><div class="img" id="img2" role="img" hidden></div><canvas id="cv2" width="720" height="720" tabindex="0" role="img" aria-label="Vestido longo com a estampa. Arraste para posicionar a estampa; as setas também movem." hidden></canvas></div>
    <p id="leg"></p><div class="lupa" id="lupa"><div class="vidro" id="vidro"><div class="lente" id="lente" role="img" tabindex="0"></div><div id="reguas"></div></div><div class="lupa-txt"><div><b>De perto, com régua</b><span>Arraste para navegar.</span></div><div class="un"><div role="group" aria-label="Distância"><button data-longe="1" aria-label="Afastar">−</button><button data-longe="-1" aria-label="Aproximar">+</button></div></div><div class="un"><div role="group" aria-label="Unidade da régua"><button data-u="cm" class="on">cm</button><button data-u="pol">pol</button></div></div></div></div><div class="arara" id="arara2" hidden><div class="pecas" id="mini" role="group" aria-label="Peças"></div></div></div>
   <div class="op"><section><h2>Como você quer o arquivo</h2><div class="dois" id="modo"><button class="on" data-m="1">Arquivo pronto<small>para a sua impressão</small></button><button data-m="">Arquivo original<small>8268 × 8268 px</small></button></div></section>
    <section class="so-pronto"><div class="reg"><h2>Tamanho do desenho</h2><label><input type="number" id="tn" min="20" max="140" aria-label="Tamanho do desenho em cm">cm</label></div><div class="fita"><button data-passo="tn" data-mais="-1" aria-label="Diminuir: tamanho do desenho">−</button><div class="trena"><input type="range" id="tr" min="20" max="140" aria-label="Tamanho do desenho em cm"></div><button data-passo="tn" data-mais="1" aria-label="Aumentar: tamanho do desenho">+</button></div><p class="nota" id="nota"></p></section>
@@ -172,7 +172,7 @@ function compra(){const pcG=$('#palco').clientWidth>=760,pecaOn=$('[data-v=peca]
  const esc=Math.min(vi.clientWidth/182,(pcG?Math.max(240,$('#palco').clientHeight-470):230)/110);
  vi.style.height=(pecaOn?(pcG?Math.max(320,$('#palco').clientHeight-360):Math.max(190,Math.min(300,$('#palco').clientHeight-490))):110*esc+24)+'px';
  const pn=$('#pano'),lw=pronto?larg:110;pn.style.width=lw*esc+'px';pn.style.height=110*esc+'px';const tc=pronto?tam:110;$('#est').style.cssText=`background-image:url(f/v${v}-grande.webp);background-size:${tc*esc}px auto;background-position:50% 0`;$('.ver').style.setProperty('--min',110*esc+'px');$$('#pano i').forEach(x=>x.hidden=!pronto);pn.style.gridTemplateColumns=pronto?'':'1fr';
- $('#conv').innerHTML=pecaOn?'Mude o tamanho e veja a proporção na roupa. <b>Voltar ao tecido</b>':'Como fica vestida? <b>Veja na peça</b> a proporção do desenho na sua roupa.';
+ $('#conv').innerHTML=pecaOn?(p===0?'Arraste a estampa para posicionar. ':'Mude o tamanho e veja a proporção na roupa. ')+'<b>Voltar ao tecido</b>':'Como fica vestida? <b>Veja na peça</b> a proporção do desenho na sua roupa.';
  // quadrado de perto: mostra cmL × cmL do tecido
  const w=$('#lente').clientWidth,z=w/cmL||1,util=lw-24/esc;
  if(w&&pronto){mx=Math.max(0,Math.min(util-cmL,mx));my=Math.max(0,Math.min(110-cmL,my));$('#reguas').innerHTML=reguas(w,cmL)}
@@ -180,7 +180,7 @@ function compra(){const pcG=$('#palco').clientWidth>=760,pecaOn=$('[data-v=peca]
  Object.assign($('#mira').style,{left:mx*esc+'px',top:my*esc+'px',width:cmL*esc+'px',height:cmL*esc+'px'});
  $('#lupa').hidden=pecaOn||!pronto;$('#mira').hidden=!pronto;
  $('#lg').textContent=pronto?m(larg):'8268 px';const q=Math.min(p,6);quadro($('#img2'),q,perto(tam));marcar($$('#mini button'),$(`#mini [data-p="${q}"]`));
- const peca=pecaOn;pn.hidden=peca;$('#img2').hidden=!peca;$('#arara2').hidden=!peca;
+ const peca=pecaOn;pn.hidden=peca;$('#img2').hidden=!peca||q===0;$('#cv2').hidden=!peca||q!==0;if(peca&&q===0)vestir();$('#arara2').hidden=!peca;
  // celular: ao rolar, fica presa no topo só a vista de perto
  $('.ver').style.top=!pcG&&!peca&&pronto?8-$('#lupa').offsetTop+'px':'';$('#leg').hidden=peca;
  $('#leg').textContent=!pronto?'O desenho inteiro, uma vez':`1,10 m de altura · desenho de ${tam} cm`;
@@ -219,5 +219,17 @@ $('#fmt').onclick=e=>{if(e.target.tagName==='BUTTON'){fmt=e.target.textContent;c
 $$('[data-v]').forEach(b=>b.onclick=()=>{marcar($$('[data-v]'),b);compra()});
 $('#gerar').onclick=()=>{const t=$('#gerar').textContent.replace('Gerar arquivo: ','');$('#arq').innerHTML=`<div class="pronto"><span><b>Pronto para baixar</b><br>${t}</span></div>`};
 $$('[data-t]').forEach(b=>b.onclick=()=>{marcar($$('[data-t]'),b);$('#pag').hidden=b.dataset.t!=='pag';$('#dl').hidden=b.dataset.t!=='dl';tudo()});
+// Na peça, vestido longo: estampa montada em camadas (área da roupa + sombras), dá para arrastar
+const PX_CM=81/20,cv2=$('#cv2'),g2=cv2.getContext('2d'),of=document.createElement('canvas');of.width=of.height=720;const o2=of.getContext('2d');
+const CAM={},carga=s=>CAM[s]||(CAM[s]=new Promise((ok,erro)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=erro;im.src=s}));
+let ox=0,oy=0,ant=null;
+async function vestir(){const [b,s,br,mk,t]=await Promise.all(['teste/base.webp','teste/sombra.webp','teste/brilho.webp','teste/mascara.png',`f/v${v}-grande.webp`].map(carga));
+ o2.globalCompositeOperation='source-over';o2.clearRect(0,0,720,720);const k=tam*PX_CM/t.width,pat=o2.createPattern(t,'repeat');pat.setTransform(new DOMMatrix([k,0,0,k,360+ox,360+oy]));o2.fillStyle=pat;o2.fillRect(0,0,720,720);
+ o2.globalCompositeOperation='multiply';o2.drawImage(s,0,0);o2.globalCompositeOperation='screen';o2.globalAlpha=.6;o2.drawImage(br,0,0);o2.globalAlpha=1;o2.globalCompositeOperation='destination-in';o2.drawImage(mk,0,0);
+ g2.drawImage(b,0,0);g2.drawImage(of,0,0)}
+cv2.onpointerdown=e=>{cv2.setPointerCapture(e.pointerId);ant=[e.clientX,e.clientY]};
+cv2.onpointermove=e=>{if(!ant)return;const z=720/cv2.getBoundingClientRect().width;ox+=(e.clientX-ant[0])*z;oy+=(e.clientY-ant[1])*z;ant=[e.clientX,e.clientY];vestir()};
+cv2.onpointerup=cv2.onpointercancel=()=>ant=null;
+cv2.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();ox+=d[0];oy+=d[1];vestir()}};
 const ro=new ResizeObserver(()=>{compra();estampa()});ro.observe($('#palco'));tudo();
 }</script></body></html>
